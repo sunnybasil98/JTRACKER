@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JTracker</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <h1>JTracker</h1>
+        <p>Track jobs across LinkedIn, Seek, and Indeed in one place.</p>
+      </header>
+
+      <section class="tabs" aria-label="Job platform tabs">
+        <button class="tab is-active" data-tab="linkedin" type="button">LinkedIn</button>
+        <button class="tab" data-tab="seek" type="button">Seek</button>
+        <button class="tab" data-tab="indeed" type="button">Indeed</button>
+      </section>
+
+      <section class="panel card">
+        <div class="panel-top-row">
+          <h2 id="active-source-title">LinkedIn</h2>
+          <button id="connect-source-btn" class="btn btn-secondary" type="button">
+            Connect LinkedIn Account
+          </button>
+        </div>
+        <p id="connection-status" class="muted">Not connected</p>
+      </section>
+
+      <section class="card">
+        <h2>Add a Job</h2>
+        <form id="job-form" class="job-form">
+          <div class="form-row">
+            <label for="job-name">Job name</label>
+            <input id="job-name" name="jobName" required placeholder="Software Engineer" />
+          </div>
+          <div class="form-row">
+            <label for="job-type">Job type</label>
+            <select id="job-type" name="jobType" required>
+              <option value="">Select a type</option>
+              <option value="Full-time">Full-time</option>
+              <option value="Part-time">Part-time</option>
+              <option value="Contract">Contract</option>
+              <option value="Internship">Internship</option>
+              <option value="Freelance">Freelance</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="salary">Salary</label>
+            <input id="salary" name="salary" required placeholder="$100,000" />
+          </div>
+          <div class="form-row">
+            <label for="status">Status</label>
+            <select id="status" name="status" required>
+              <option value="Applied">Applied</option>
+              <option value="Interviewing">Interviewing</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" type="submit">Add Job</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="panel-top-row">
+          <h2>Jobs in <span id="table-source-name">LinkedIn</span></h2>
+          <div class="pill-group">
+            <span class="pill" id="applied-count">Applied: 0</span>
+            <span class="pill" id="interviewing-count">Interviewing: 0</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Job Name</th>
+                <th>Job Type</th>
+                <th>Salary</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="jobs-table-body">
+              <tr>
+                <td colspan="4" class="empty-state">No jobs added yet for this source.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
